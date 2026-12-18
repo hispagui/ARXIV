@@ -19,3 +19,5 @@ ENV/
 arxiv_metadata.json 
 arxiv_index.json
 arxiv_index.npy
+arxiv_classifier_last.pt
+arxic_classifier.pt*.pt

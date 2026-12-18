@@ -12,7 +12,7 @@ from modelclassifier import ArxivClassifier, get_device, make_loaders, save_chec
 from training import fit, load_training_state, make_loss_fn, make_optimizer, save_training_state
 
 #--------------CONFIG----------------
-DATA_PATH = "arxiv_metadata.json"      # The Kaggle download
+DATA_PATH = "small_data_test.json"      # The Kaggle download
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 NB_PAPERS = 300000         # None = the whole file
 RANDOM_SAMPLE = True
@@ -30,12 +30,7 @@ SEED = 0
 CHECKPOINT = "arxiv_classifier.pt"
 STATE_PATH = "arxiv_classifier_last.pt"
 RESUME = True
-if torch.cuda.is_available():
-    DEVICE = torch.device("cuda")
-elif torch.backends.mps.is_available():   # Apple Silicon GPU (M1, M2, …)
-    DEVICE = torch.device("mps")
-else:
-    DEVICE = torch.device("cpu")
+DEVICE = get_device()      # cuda > mps (Apple Silicon) > cpu
 
 
 def set_seed(seed):
@@ -95,8 +90,5 @@ def main():
           f"saved in {CHECKPOINT}")
 
 
-
-
-
-
-
+if __name__ == "__main__":
+    main()

@@ -60,9 +60,9 @@ def iter_papers(path, max_papers=None, random_sample=False, seed=0):
 
 class Data:
     # Reads file once and keeps paper ids, texts, the category vocabulary and the labels
-    def __init__(self, path, max_papers=None):
+    def __init__(self, path, max_papers=None, random_sample=False, seed=0):
         self.ids, self.texts, cat_lists = [], [], []
-        for paper in iter_papers(path, max_papers):
+        for paper in iter_papers(path, max_papers, random_sample, seed):
             self.ids.append(paper["id"])
             self.texts.append(paper_text(paper["title"], paper["abstract"]))
             cat_lists.append(paper["categories"].split())
