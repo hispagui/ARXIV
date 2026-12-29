@@ -9,6 +9,8 @@ Classify: predict a paper's arXiv categories from its title/abstract (python `ma
 
 `all-MiniLM-L6-v2` is already trained for semantic similarity, so search works without any training. Fine-tuning on categories (`main.py`) is optional for search: you can build a second index with the fine-tuned encoder and compare the results.
 
+The next step is to embed LaTeX properly.
+
 ## Setup
 
 python -m venv .venv && source .venv/bin/activate
@@ -21,17 +23,14 @@ And have torch>=2.1 transformers>=4.36 numpy>=1.24
 
 Download from Kaggle (5.3 GB): https://www.kaggle.com/datasets/Cornell-University/arxiv
 
-The download is named `arxiv-metadata-oai-snapshot.json`. 
-Either rename it to `arxiv_metadata.json` or change `DATA_PATH` at the top of `main.py` and `search.py`.
-
 The file is JSON Lines: one paper per line. 
 A smaller test file must keep that format:
 
-```bash
-head -n 2000 arxiv-metadata-oai-snapshot.json > small_data_test.jsonl
+```python
+{"id": "", "submitter": "", "authors": "", "title": "", "comments": "", "journal-ref": "", "doi": "", "report-no": "", "categories": "h", "license": "", "abstract": "", "versions": [{"version": "v1", "created": ""}], "update_date": ""}
 ```
 
-`small_data_test.jsonl` (2,240 papers) is included for quick tests.
+Looking towards using a bigger data set (the arXiv Bulk Data Access)
 
 ## Usage
 

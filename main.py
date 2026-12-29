@@ -12,9 +12,9 @@ from modelclassifier import ArxivClassifier, get_device, make_loaders, save_chec
 from training import fit, load_training_state, make_loss_fn, make_optimizer, save_training_state
 
 #--------------CONFIG----------------
-DATA_PATH = "small_data_test.json"      # The Kaggle download
+DATA_PATH = "arxiv-metadata-oai-snapshot.json"      # The Kaggle download
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-NB_PAPERS = 300000         # None = the whole file
+NB_PAPERS = 1000000        # None = the whole file
 RANDOM_SAMPLE = True
 MAX_LEN = 128              # tokens kept per paper (title + start of the abstract)
 BATCH_SIZE = 32            
@@ -29,7 +29,7 @@ THRESHOLD = 0.5            # probability above which a category is predicted
 SEED = 0
 CHECKPOINT = "arxiv_classifier.pt"
 STATE_PATH = "arxiv_classifier_last.pt"
-RESUME = True
+RESUME = True             # TRUE fails if last training was with different data
 DEVICE = get_device()      # cuda > mps (Apple Silicon) > cpu
 
 
